@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI Agent项目展示 - 展示实践项目和代码实现">
+  <title>项目展示 - AI Agent 学习记录</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+</head>
+<body>
+  <!-- 导航栏 -->
+  <nav class="navbar">
+    <div class="navbar-content">
+      <a href="../index.html" class="navbar-brand">
+        🤖 AI Agent 学习记录
+      </a>
+      <button class="navbar-toggle" aria-label="切换导航菜单">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="navbar-nav">
+        <li><a href="../index.html">首页</a></li>
+        <li><a href="../notes/index.html">学习笔记</a></li>
+        <li><a href="./index.html" class="active">项目展示</a></li>
+        <li><a href="../resources/index.html">资源收藏</a></li>
+        <li><a href="../progress/index.html">进度追踪</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- 主要内容 -->
+  <main class="container">
+    <!-- 页面标题 -->
+    <section class="hero fade-in" style="padding: var(--spacing-lg) 0;">
+      <h1>🚀 项目展示</h1>
+      <p>展示AI Agent相关的实践项目，分享代码实现和架构设计经验</p>
+    </section>
+
+    <!-- 状态筛选 -->
+    <section class="card fade-in" style="margin-bottom: var(--spacing-xl);">
+      <div class="filters" id="status-filters">
+        <button class="filter-btn active" data-filter="all">全部项目</button>
+        <button class="filter-btn" data-filter="进行中">进行中</button>
+        <button class="filter-btn" data-filter="已完成">已完成</button>
+        <button class="filter-btn" data-filter="计划中">计划中</button>
+      </div>
+    </section>
+
+    <!-- 项目网格 -->
+    <section class="grid grid-3 fade-in" id="projects-container">
+      <!-- 项目内容由 JavaScript 加载 -->
+      <div class="empty-state">
+        <div class="empty-state-icon">🚀</div>
+        <p>正在加载项目...</p>
+      </div>
+    </section>
+
+    <!-- 项目详情模态框 -->
+    <div class="modal-overlay" id="project-modal">
+      <div class="modal">
+        <button class="modal-close">✕</button>
+        <div class="modal-content">
+          <!-- 模态框内容由 JavaScript 填充 -->
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2024 AI Agent 学习记录 | 持续学习，不断成长</p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    // 项目加载和筛选逻辑
+    document.addEventListener('DOMContentLoaded', async () => {
+      // 加载项目数据
+      const data = await fetch('../data/projects.json').then(r => r.json()).catch(() => ({ projects: [] }));
+      let projects = data.projects || [];
+
+      const container = document.getElementById('projects-container');
+      const modalOverlay = document.getElementById('project-modal');
+      const modalContent = modalOverlay.querySelector('.modal-content');
+
+      // 获取状态样式类
+      function getStatusClass(status) {
+        const statusMap = {
+          '进行中': 'warning',
+          '已完成': 'success',
+          '计划中': ''
+        };
+        return statusMap[status] || '';
+      }
+
+      // 渲染项目列表
+      function renderProjects(filteredProjects) {
+        if (filteredProjects.length === 0) {
+          container.innerHTML = `
+            <div class="empty-state" style="grid-column: 1/-1;">
+              <div class="empty-state-icon">🚀</div>
+              <p>暂无相关项目</p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = filteredProjects.map(project => `
+          <div class="project-card fade-in" data-project-id="${project.id}" onclick="showProjectDetail('${project.id}')">
+            <h3>${project.title}</h3>
+            <p>${project.description}</p>
+            <div class="tags" style="margin-bottom: var(--spacing-md);">
+              ${project.tech.map(t => `<span class="tag">${t}</span>`).join('')}
+            </div>
+            <div class="project-meta">
+              <span class="tag ${getStatusClass(project.status)}">${project.status}</span>
+              <div>
+                ${project.github ? `<a href="${project.github}" target="_blank" class="btn btn-outline" style="padding: 4px 12px; font-size: 0.75rem;">GitHub</a>` : ''}
+                ${project.demo ? `<a href="${project.demo}" target="_blank" class="btn btn-primary" style="padding: 4px 12px; font-size: 0.75rem; margin-left: 8px;">演示</a>` : ''}
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // 显示项目详情
+      window.showProjectDetail = function(projectId) {
+        const project = projects.find(p => p.id === projectId);
+        if (!project) return;
+
+        modalContent.innerHTML = `
+          <h2 style="margin-bottom: var(--spacing-md);">${project.title}</h2>
+          <div class="tags" style="margin-bottom: var(--spacing-md);">
+            ${project.tech.map(t => `<span class="tag">${t}</span>`).join('')}
+            <span class="tag ${getStatusClass(project.status)}">${project.status}</span>
+          </div>
+          <p style="margin-bottom: var(--spacing-lg);">${project.description}</p>
+          <h3 style="margin-bottom: var(--spacing-sm);">项目详情</h3>
+          <div class="markdown-content" style="margin-bottom: var(--spacing-lg);">
+            <p>${project.details || '暂无详细描述'}</p>
+          </div>
+          <div style="display: flex; gap: var(--spacing-md);">
+            ${project.github ? `<a href="${project.github}" target="_blank" class="btn btn-outline">查看 GitHub</a>` : ''}
+            ${project.demo ? `<a href="${project.demo}" target="_blank" class="btn btn-primary">在线演示</a>` : ''}
+          </div>
+        `;
+        modalOverlay.classList.add('active');
+      }
+
+      // 关闭模态框
+      modalOverlay.addEventListener('click', (e) => {
+        if (e.target === modalOverlay) {
+          modalOverlay.classList.remove('active');
+        }
+      });
+      modalOverlay.querySelector('.modal-close').addEventListener('click', () => {
+        modalOverlay.classList.remove('active');
+      });
+
+      // 初始渲染
+      renderProjects(projects);
+
+      // 状态筛选
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const filter = btn.dataset.filter;
+          if (filter === 'all') {
+            renderProjects(projects);
+          } else {
+            const filtered = projects.filter(p => p.status === filter);
+            renderProjects(filtered);
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

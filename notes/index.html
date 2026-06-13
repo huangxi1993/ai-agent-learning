@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI Agent学习笔记 - 记录学习过程中的心得体会和技术要点">
+  <title>学习笔记 - AI Agent 学习记录</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+  <!-- Markdown渲染库 -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+  <!-- 导航栏 -->
+  <nav class="navbar">
+    <div class="navbar-content">
+      <a href="../index.html" class="navbar-brand">
+        🤖 AI Agent 学习记录
+      </a>
+      <button class="navbar-toggle" aria-label="切换导航菜单">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="navbar-nav">
+        <li><a href="../index.html">首页</a></li>
+        <li><a href="./index.html" class="active">学习笔记</a></li>
+        <li><a href="../projects/index.html">项目展示</a></li>
+        <li><a href="../resources/index.html">资源收藏</a></li>
+        <li><a href="../progress/index.html">进度追踪</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- 主要内容 -->
+  <main class="container">
+    <!-- 页面标题 -->
+    <section class="hero fade-in" style="padding: var(--spacing-lg) 0;">
+      <h1>📝 学习笔记</h1>
+      <p>记录AI Agent学习过程中的心得体会、技术要点和思考总结</p>
+    </section>
+
+    <!-- 搜索和筛选 -->
+    <section class="card fade-in" style="margin-bottom: var(--spacing-xl);">
+      <div class="search-box" style="margin-bottom: var(--spacing-md);">
+        <span class="search-box-icon">🔍</span>
+        <input type="text" placeholder="搜索笔记..." id="note-search">
+      </div>
+      <div class="filters" id="tag-filters">
+        <button class="filter-btn active" data-filter="all">全部</button>
+        <button class="filter-btn" data-filter="基础概念">基础概念</button>
+        <button class="filter-btn" data-filter="LangChain">LangChain</button>
+        <button class="filter-btn" data-filter="Agent架构">Agent架构</button>
+        <button class="filter-btn" data-filter="工具开发">工具开发</button>
+        <button class="filter-btn" data-filter="实践应用">实践应用</button>
+      </div>
+    </section>
+
+    <!-- 笔记时间线 -->
+    <section class="card fade-in">
+      <div class="card-header">
+        <h2 class="card-title">学习历程</h2>
+      </div>
+      <div class="timeline" id="notes-container">
+        <!-- 笔记内容由 JavaScript 加载 -->
+        <div class="empty-state">
+          <div class="empty-state-icon">📝</div>
+          <p>正在加载笔记...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 添加新笔记提示 -->
+    <section class="card fade-in" style="margin-top: var(--spacing-xl);">
+      <h3 style="margin-bottom: var(--spacing-md);">💡 如何添加新笔记</h3>
+      <p style="color: var(--text-secondary); font-size: var(--font-sm);">
+        编辑 <code style="background: var(--bg-code); padding: 2px 6px; border-radius: var(--radius-sm);">data/notes.json</code> 文件即可添加新的学习笔记。
+        支持Markdown格式编写内容，可以添加标签分类，方便检索和学习回顾。
+      </p>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2024 AI Agent 学习记录 | 持续学习，不断成长</p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    // 笔记搜索和筛选逻辑
+    document.addEventListener('DOMContentLoaded', async () => {
+      // 加载笔记数据
+      const data = await fetch('../data/notes.json').then(r => r.json()).catch(() => ({ notes: [] }));
+      let notes = data.notes || [];
+
+      // 渲染函数
+      function renderNotes(filteredNotes) {
+        const container = document.getElementById('notes-container');
+
+        if (filteredNotes.length === 0) {
+          container.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-state-icon">📝</div>
+              <p>暂无相关笔记</p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = filteredNotes.map(note => `
+          <div class="timeline-item fade-in">
+            <div class="timeline-date">${new Date(note.date).toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' })}</div>
+            <div class="timeline-title">${note.title}</div>
+            <div class="timeline-content markdown-content">
+              ${marked.parse(note.content)}
+            </div>
+            <div class="tags" style="margin-top: var(--spacing-sm);">
+              ${note.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // 初始渲染
+      renderNotes(notes);
+
+      // 搜索功能
+      const searchInput = document.getElementById('note-search');
+      searchInput.addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase();
+        const filtered = notes.filter(note =>
+          note.title.toLowerCase().includes(query) ||
+          note.content.toLowerCase().includes(query) ||
+          note.tags.some(tag => tag.toLowerCase().includes(query))
+        );
+        renderNotes(filtered);
+      });
+
+      // 标签筛选
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const filter = btn.dataset.filter;
+          if (filter === 'all') {
+            renderNotes(notes);
+          } else {
+            const filtered = notes.filter(note => note.tags.includes(filter));
+            renderNotes(filtered);
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

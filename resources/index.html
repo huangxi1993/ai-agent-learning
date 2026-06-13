@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI Agent资源收藏 - 汇总优质学习资源和工具">
+  <title>资源收藏 - AI Agent 学习记录</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+</head>
+<body>
+  <!-- 导航栏 -->
+  <nav class="navbar">
+    <div class="navbar-content">
+      <a href="../index.html" class="navbar-brand">
+        🤖 AI Agent 学习记录
+      </a>
+      <button class="navbar-toggle" aria-label="切换导航菜单">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="navbar-nav">
+        <li><a href="../index.html">首页</a></li>
+        <li><a href="../notes/index.html">学习笔记</a></li>
+        <li><a href="../projects/index.html">项目展示</a></li>
+        <li><a href="./index.html" class="active">资源收藏</a></li>
+        <li><a href="../progress/index.html">进度追踪</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- 主要内容 -->
+  <main class="container">
+    <!-- 页面标题 -->
+    <section class="hero fade-in" style="padding: var(--spacing-lg) 0;">
+      <h1>📚 资源收藏</h1>
+      <p>汇总AI Agent相关的优质学习资源、工具和社区</p>
+    </section>
+
+    <!-- 搜索和分类筛选 -->
+    <section class="card fade-in" style="margin-bottom: var(--spacing-xl);">
+      <div class="search-box" style="margin-bottom: var(--spacing-md);">
+        <span class="search-box-icon">🔍</span>
+        <input type="text" placeholder="搜索资源..." id="resource-search">
+      </div>
+      <div class="filters" id="category-filters">
+        <button class="filter-btn active" data-filter="all">全部</button>
+        <button class="filter-btn" data-filter="教程">教程</button>
+        <button class="filter-btn" data-filter="论文">论文</button>
+        <button class="filter-btn" data-filter="工具">工具</button>
+        <button class="filter-btn" data-filter="社区">社区</button>
+        <button class="filter-btn" data-filter="书籍">书籍</button>
+      </div>
+    </section>
+
+    <!-- 资源网格 -->
+    <section class="grid grid-3 fade-in" id="resources-container">
+      <!-- 资源内容由 JavaScript 加载 -->
+      <div class="empty-state">
+        <div class="empty-state-icon">📚</div>
+        <p>正在加载资源...</p>
+      </div>
+    </section>
+
+    <!-- 添加资源提示 -->
+    <section class="card fade-in" style="margin-top: var(--spacing-xl);">
+      <h3 style="margin-bottom: var(--spacing-md);">💡 如何添加新资源</h3>
+      <p style="color: var(--text-secondary); font-size: var(--font-sm);">
+        编辑 <code style="background: var(--bg-code); padding: 2px 6px; border-radius: var(--radius-sm);">data/resources.json</code> 文件即可添加新的学习资源。
+        按分类整理，方便检索和查阅。
+      </p>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2024 AI Agent 学习记录 | 持续学习，不断成长</p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    // 资源加载和筛选逻辑
+    document.addEventListener('DOMContentLoaded', async () => {
+      // 加载资源数据
+      const data = await fetch('../data/resources.json').then(r => r.json()).catch(() => ({ resources: [] }));
+      let resources = data.resources || [];
+
+      const container = document.getElementById('resources-container');
+
+      // 格式化相对时间
+      function formatRelativeTime(dateString) {
+        const date = new Date(dateString);
+        const now = new Date();
+        const diff = now - date;
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+
+        if (days === 0) return '今天';
+        if (days === 1) return '昨天';
+        if (days < 7) return `${days}天前`;
+        if (days < 30) return `${Math.floor(days / 7)}周前`;
+        if (days < 365) return `${Math.floor(days / 30)}个月前`;
+        return `${Math.floor(days / 365)}年前`;
+      }
+
+      // 渲染资源列表
+      function renderResources(filteredResources) {
+        if (filteredResources.length === 0) {
+          container.innerHTML = `
+            <div class="empty-state" style="grid-column: 1/-1;">
+              <div class="empty-state-icon">📚</div>
+              <p>暂无相关资源</p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = filteredResources.map(resource => `
+          <div class="resource-card fade-in">
+            <h4>${resource.title}</h4>
+            <p>${resource.description}</p>
+            <div class="tags" style="margin-bottom: var(--spacing-sm);">
+              <span class="tag">${resource.category}</span>
+            </div>
+            <div class="resource-meta">
+              <span>${formatRelativeTime(resource.addedDate)}</span>
+              <a href="${resource.url}" target="_blank" class="btn btn-outline" style="padding: 4px 12px; font-size: 0.75rem;">访问</a>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // 初始渲染
+      renderResources(resources);
+
+      // 搜索功能
+      const searchInput = document.getElementById('resource-search');
+      searchInput.addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase();
+        const filtered = resources.filter(resource =>
+          resource.title.toLowerCase().includes(query) ||
+          resource.description.toLowerCase().includes(query) ||
+          resource.category.toLowerCase().includes(query)
+        );
+        renderResources(filtered);
+      });
+
+      // 分类筛选
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const filter = btn.dataset.filter;
+          if (filter === 'all') {
+            renderResources(resources);
+          } else {
+            const filtered = resources.filter(r => r.category === filter);
+            renderResources(filtered);
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI Agent学习进度追踪 - 可视化学习进展和技能成长">
+  <title>进度追踪 - AI Agent 学习记录</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+</head>
+<body>
+  <!-- 导航栏 -->
+  <nav class="navbar">
+    <div class="navbar-content">
+      <a href="../index.html" class="navbar-brand">
+        🤖 AI Agent 学习记录
+      </a>
+      <button class="navbar-toggle" aria-label="切换导航菜单">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="navbar-nav">
+        <li><a href="../index.html">首页</a></li>
+        <li><a href="../notes/index.html">学习笔记</a></li>
+        <li><a href="../projects/index.html">项目展示</a></li>
+        <li><a href="../resources/index.html">资源收藏</a></li>
+        <li><a href="./index.html" class="active">进度追踪</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- 主要内容 -->
+  <main class="container">
+    <!-- 页面标题 -->
+    <section class="hero fade-in" style="padding: var(--spacing-lg) 0;">
+      <h1>📊 进度追踪</h1>
+      <p>可视化学习进度，记录里程碑，追踪技能成长</p>
+    </section>
+
+    <!-- 学习统计 -->
+    <section class="stats-grid fade-in">
+      <div class="stat-card">
+        <div class="stat-number" data-target="50">0</div>
+        <div class="stat-label">学习小时</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" data-target="10">0</div>
+        <div class="stat-label">完成笔记</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" data-target="5">0</div>
+        <div class="stat-label">实践项目</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" data-target="30">0</div>
+        <div class="stat-label">收藏资源</div>
+      </div>
+    </section>
+
+    <!-- 学习进度概览 -->
+    <section class="card fade-in" style="margin-top: var(--spacing-xl);">
+      <div class="card-header">
+        <h2 class="card-title">🎯 学习进度概览</h2>
+      </div>
+      <div style="padding: var(--spacing-md);">
+        <!-- 总体进度 -->
+        <div class="skill-item" data-progress="35" style="margin-bottom: var(--spacing-xl);">
+          <div class="skill-header">
+            <span class="skill-name">AI Agent 总体学习进度</span>
+            <span class="skill-level">35%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-bar-fill" style="width: 0;"></div>
+          </div>
+        </div>
+
+        <!-- 具体技能进度 -->
+        <h3 style="margin-bottom: var(--spacing-lg);">核心技能掌握程度</h3>
+
+        <div class="skill-item" data-progress="80">
+          <div class="skill-header">
+            <span class="skill-name">Python 编程基础</span>
+            <span class="skill-level">80%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-bar-fill" style="width: 0;"></div>
+          </div>
+        </div>
+
+        <div class="skill-item" data-progress="60">
+          <div class="skill-header">
+            <span class="skill-name">LangChain 框架</span>
+            <span class="skill-level">60%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-bar-fill" style="width: 0;"></div>
+          </div>
+        </div>
+
+        <div class="skill-item" data-progress="40">
+          <div class="skill-header">
+            <span class="skill-name">Agent 架构设计</span>
+            <span class="skill-level">40%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-bar-fill" style="width: 0;"></div>
+          </div>
+        </div>
+
+        <div class="skill-item" data-progress="30">
+          <div class="skill-header">
+            <span class="skill-name">工具开发与集成</span>
+            <span class="skill-level">30%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-bar-fill" style="width: 0;"></div>
+          </div>
+        </div>
+
+        <div class="skill-item" data-progress="20">
+          <div class="skill-header">
+            <span class="skill-name">Prompt Engineering</span>
+            <span class="skill-level">20%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-bar-fill" style="width: 0;"></div>
+          </div>
+        </div>
+
+        <div class="skill-item" data-progress="10">
+          <div class="skill-header">
+            <span class="skill-name">多Agent协作系统</span>
+            <span class="skill-level">10%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-bar-fill" style="width: 0;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 学习里程碑 -->
+    <section class="card fade-in" style="margin-top: var(--spacing-xl);">
+      <div class="card-header">
+        <h2 class="card-title">🏆 学习里程碑</h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">2024年1月</div>
+          <div class="timeline-title">✅ 开始 AI Agent 学习之旅</div>
+          <div class="timeline-content">
+            创建学习记录网站，制定学习计划，开始系统学习AI Agent相关知识。
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">2024年2月</div>
+          <div class="timeline-title">✅ 完成基础概念学习</div>
+          <div class="timeline-content">
+            掌握AI Agent基本概念，理解Agent架构核心组成部分：感知、决策、执行。
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">进行中</div>
+          <div class="timeline-title">🔄 LangChain 框架实践</div>
+          <div class="timeline-content">
+            正在深入学习LangChain框架，实践Chain、Agent、Memory等核心组件的使用。
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">计划中</div>
+          <div class="timeline-title">📋 构建个人 AI 助手</div>
+          <div class="timeline-content">
+            计划整合所学知识，构建一个实用的个人AI助手项目，实现知识检索、日程管理等功能。
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">计划中</div>
+          <div class="timeline-title">📋 多Agent协作系统研究</div>
+          <div class="timeline-content">
+            计划研究多Agent协作系统的设计模式和实现方法，探索Agent间通信和协调机制。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 下一步计划 -->
+    <section class="card fade-in" style="margin-top: var(--spacing-xl);">
+      <div class="card-header">
+        <h2 class="card-title">📖 下一步学习计划</h2>
+      </div>
+      <div style="padding: var(--spacing-md);">
+        <ul style="list-style: none; padding-left: var(--spacing-md);">
+          <li style="margin-bottom: var(--spacing-md); display: flex; align-items: center;">
+            <span style="color: var(--accent-color); margin-right: var(--spacing-sm);">✓</span>
+            <span>深入学习 LangChain Expression Language (LCEL)</span>
+          </li>
+          <li style="margin-bottom: var(--spacing-md); display: flex; align-items: center;">
+            <span style="color: var(--accent-color); margin-right: var(--spacing-sm);">✓</span>
+            <span>实践 Agent 工具开发（自定义工具、API集成）</span>
+          </li>
+          <li style="margin-bottom: var(--spacing-md); display: flex; align-items: center;">
+            <span style="color: var(--accent-color); margin-right: var(--spacing-sm);">✓</span>
+            <span>研究 Prompt Engineering 最佳实践</span>
+          </li>
+          <li style="margin-bottom: var(--spacing-md); display: flex; align-items: center;">
+            <span style="color: var(--accent-color); margin-right: var(--spacing-sm);">✓</span>
+            <span>探索 RAG（检索增强生成）技术</span>
+          </li>
+          <li style="margin-bottom: var(--spacing-md); display: flex; align-items: center;">
+            <span style="color: var(--accent-color); margin-right: var(--spacing-sm);">✓</span>
+            <span>了解主流 Agent 框架对比（LangChain vs AutoGPT vs CrewAI）</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2024 AI Agent 学习记录 | 持续学习，不断成长</p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    // 进度条动画
+    document.addEventListener('DOMContentLoaded', () => {
+      // 进度条动画
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const skillItems = document.querySelectorAll('.skill-item');
+            skillItems.forEach((item, index) => {
+              const progress = item.dataset.progress;
+              const fill = item.querySelector('.progress-bar-fill');
+              if (fill && progress) {
+                setTimeout(() => {
+                  fill.style.width = `${progress}%`;
+                }, index * 150);
+              }
+            });
+            observer.disconnect();
+          }
+        });
+      }, { threshold: 0.3 });
+
+      const progressSection = document.querySelector('.skill-item');
+      if (progressSection) {
+        observer.observe(progressSection);
+      }
+
+      // 数字动画
+      const statNumbers = document.querySelectorAll('.stat-number[data-target]');
+      statNumbers.forEach(el => {
+        const target = parseInt(el.dataset.target);
+        const duration = 1500;
+        const start = 0;
+        const increment = target / (duration / 16);
+        let current = start;
+
+        const timer = setInterval(() => {
+          current += increment;
+          if (current >= target) {
+            el.textContent = target;
+            clearInterval(timer);
+          } else {
+            el.textContent = Math.floor(current);
+          }
+        }, 16);
+      });
+    });
+  </script>
+</body>
+</html>

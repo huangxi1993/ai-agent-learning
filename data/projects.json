@@ -1,0 +1,59 @@
+{
+  "projects": [
+    {
+      "id": "1",
+      "title": "LangChain 学习助手",
+      "description": "基于 LangChain 构建的智能学习助手，可以回答编程问题并提供代码示例",
+      "tech": ["Python", "LangChain", "OpenAI API"],
+      "status": "已完成",
+      "github": "https://github.com/example/langchain-assistant",
+      "demo": "",
+      "details": "项目实现了基础的问答功能，使用 OpenAI GPT-3.5 作为底层 LLM。通过 LangChain 的 ConversationChain 维护对话上下文，支持多轮对话。项目中还集成了简单的代码执行工具，可以运行 Python 代码片段并返回结果。",
+      "createdDate": "2024-01-20"
+    },
+    {
+      "id": "2",
+      "title": "多工具查询 Agent",
+      "description": "集成多种工具的 Agent 系统，支持天气查询、新闻搜索、计算等功能",
+      "tech": ["Python", "LangChain", "SerperAPI"],
+      "status": "进行中",
+      "github": "https://github.com/example/multi-tool-agent",
+      "demo": "",
+      "details": "正在开发一个集成多种外部API的 Agent。目前已完成天气查询和搜索工具的集成，正在添加更多工具。使用 LangChain 的 AgentExecutor 作为核心框架，ReAct 模式进行推理和执行。",
+      "createdDate": "2024-02-15"
+    },
+    {
+      "id": "3",
+      "title": "知识库问答系统",
+      "description": "基于 RAG 技术构建的知识库问答系统，支持文档检索和智能回答",
+      "tech": ["Python", "LangChain", "ChromaDB", "RAG"],
+      "status": "计划中",
+      "github": "",
+      "demo": "",
+      "details": "计划使用 RAG (Retrieval-Augmented Generation) 技术构建一个知识库问答系统。将使用 ChromaDB 作为向量数据库存储文档，LangChain 实现 RAG 流程。目标是可以让用户上传自己的文档，然后针对文档内容进行问答。",
+      "createdDate": "2024-03-01"
+    },
+    {
+      "id": "4",
+      "title": "智能日程管理 Agent",
+      "description": "可以自动管理日程、提醒任务、智能安排时间的 Agent",
+      "tech": ["Python", "LangChain", "Calendar API"],
+      "status": "计划中",
+      "github": "",
+      "demo": "",
+      "details": "计划构建一个个人日程管理 Agent，可以智能分析日程安排，提供时间优化建议，自动创建和更新日程安排。需要集成 Google Calendar API，并实现智能的时间冲突检测和调整建议。",
+      "createdDate": "2024-03-20"
+    },
+    {
+      "id": "5",
+      "title": "AI 代码审查助手",
+      "description": "使用 Agent 自动审查代码，提供改进建议和最佳实践指导",
+      "tech": ["Python", "LangChain", "GitHub API"],
+      "status": "计划中",
+      "github": "",
+      "demo": "",
+      "details": "计划开发一个代码审查 Agent，可以自动检查代码质量，提供改进建议。将集成 GitHub API，自动读取 PR 中的代码变更，然后使用 LLM 进行分析和审查。",
+      "createdDate": "2024-04-01"
+    }
+  ]
+}
